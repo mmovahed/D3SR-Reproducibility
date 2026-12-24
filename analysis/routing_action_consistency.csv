@@ -1,0 +1,4 @@
+seed,matched_actions,hit_rate_gain_percentage_points,wall_time_change_percent,expression_hash_differences,loss_differences,solution_differences,eval_status_differences,novelty_differences,reward_differences,assigned_solver_differences,exploratory_differences
+2026,5221,3.3135414671518815,0.600303330134544,0,0,0,0,10,10,2536,0
+2027,5532,3.0187997107736786,5.899809350993479,0,0,0,0,2,2,2729,0
+2028,5015,3.3499501495513453,3.144496316229528,0,0,0,0,8,8,2464,0

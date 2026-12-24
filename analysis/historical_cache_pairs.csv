@@ -1,0 +1,5 @@
+case,policy,seed,best_loss,invalid_hits,incomplete_hits,eligible_unknown_hits,source_case,label,mpi_size,episodes,epochs,wall_seconds,all_requests,all_hits,all_misses,all_hit_rate,loss_lt_10_misses,loss_lt_10_hits,loss_lt_10_hit_rate,fraction_all_hits_confirmed_fits,confirmed_fit_miss_service_seconds,confirmed_fit_hit_service_seconds,matched_confirmed_fit_hits,unmatched_confirmed_fit_hits,estimated_service_savings_s_for_matched_confirmed_hits
+2,off,2026,0.006276975851505995,0,0,0,Case3,PaperCacheOff,5,2000,1000,6087.77554780012,34905,0,34905,0.0,420,0,0.0,,3807.984880201053,0,0,0,0
+2,on,2026,0.006276975851505995,2014,12178,183,Case3,PaperCacheOn,5,2000,1000,4927.028040700126,34877,14375,20502,0.4121627433552198,419,0,0.0,0.0,3015.490314103663,0,0,0,0
+4,off,2026,0.062363648787140846,0,0,0,Case5,PaperCacheOff,5,2000,1000,6420.003188800067,34947,0,34947,0.0,76,0,0.0,,822.2625997005962,0,0,0,0
+4,on,2026,0.062363648787140846,2010,12222,182,Case5,PaperCacheOn,5,2000,1000,6335.63328950014,34946,14414,20532,0.41246494591655697,78,0,0.0,0.0,809.1704749991186,0,0,0,0

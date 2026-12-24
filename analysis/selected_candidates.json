@@ -1,0 +1,74 @@
+[
+  {
+    "case": 1,
+    "seed": 2026,
+    "expression": "t + x * exp((sin((3.4910647173092e-07)) * (t * (-0.08216407895088196))))",
+    "run_id": "Case1/Rev_case1_residual_fc1c6b8118_legacy_s2026_e2000_k1000_m30/Case1_label-Rev_case1_residual_fc1c6b8118_legacy_s2026_e2000_k1000_m30_seed-2026_mpi-5_solvers-2_islands-2_20261224_192540_158316"
+  },
+  {
+    "case": 1,
+    "seed": 2027,
+    "expression": "t + x + (3.1360087859866326e-09) * x",
+    "run_id": "Case1/Rev_case1_residual_fc1c6b8118_legacy_s2027_e2000_k1000_m30/Case1_label-Rev_case1_residual_fc1c6b8118_legacy_s2027_e2000_k1000_m30_seed-2027_mpi-5_solvers-2_islands-2_20261224_202737_753820"
+  },
+  {
+    "case": 1,
+    "seed": 2028,
+    "expression": "(t + (-7.553685217579692e-23)) - (-1.0) * x + (-7.553685217579692e-23)",
+    "run_id": "Case1/Rev_case1_residual_fc1c6b8118_legacy_s2028_e2000_k1000_m30/Case1_label-Rev_case1_residual_fc1c6b8118_legacy_s2028_e2000_k1000_m30_seed-2028_mpi-5_solvers-2_islands-2_20261224_205736_157113"
+  },
+  {
+    "case": 2,
+    "seed": 2026,
+    "expression": "x - (t * x) * ((0.4439181685447693 + 0.4439181685447693) + (t * -0.3226018249988556))",
+    "run_id": "Case3/PaperAccuracy/Case3_label-PaperAccuracy_seed-2026_mpi-5_solvers-2_islands-2_20260701_022755_912769"
+  },
+  {
+    "case": 3,
+    "seed": 2026,
+    "expression": "exp(t) * 1.0 * x",
+    "run_id": "Case4/PaperAccuracy/Case4_label-PaperAccuracy_seed-2026_mpi-5_solvers-2_islands-2_20260701_041605_986013"
+  },
+  {
+    "case": 4,
+    "seed": 2026,
+    "expression": "(x * x - x * 1.2017189264297485 * x * (t * -1.2508413791656494))",
+    "run_id": "Case5/PaperAccuracy/Case5_label-PaperAccuracy_seed-2026_mpi-5_solvers-2_islands-2_20260701_053458_735731"
+  },
+  {
+    "case": 5,
+    "seed": 2026,
+    "expression": "((x + x + (1.6497211456298828)) * ((x * (0.4400971829891205) * t) + (0.33166053891181946)))",
+    "run_id": "Case6/Rev_fractional_fast_legacy_s2026_e2000_k1000_m30/Case6_label-Rev_fractional_fast_legacy_s2026_e2000_k1000_m30_seed-2026_mpi-5_solvers-2_islands-2_20261224_154927_876820"
+  },
+  {
+    "case": 5,
+    "seed": 2027,
+    "expression": "t * ((1.0) + x * x) - ((4.7945007963789976e-08) * x - x)",
+    "run_id": "Case6/Rev_fractional_fast_legacy_s2027_e2000_k1000_m30/Case6_label-Rev_fractional_fast_legacy_s2027_e2000_k1000_m30_seed-2027_mpi-5_solvers-2_islands-2_20261224_163548_668717"
+  },
+  {
+    "case": 5,
+    "seed": 2028,
+    "expression": "((0.6752666234970093) * ((0.13370658457279205) + (0.13370658457279205) + x) * (t * (3.0369184017181396) + x * (0.7478981614112854)))",
+    "run_id": "Case6/Rev_fractional_fast_legacy_s2028_e2000_k1000_m30/Case6_label-Rev_fractional_fast_legacy_s2028_e2000_k1000_m30_seed-2028_mpi-5_solvers-2_islands-2_20261224_165641_770813"
+  },
+  {
+    "case": 6,
+    "seed": 2026,
+    "expression": "((2.035228729248047) * t + (1.0496041774749756) * exp(t) * x) + exp((-0.10692881792783737))",
+    "run_id": "Case7/Rev_fractional_fast_legacy_s2026_e2000_k1000_m30/Case7_label-Rev_fractional_fast_legacy_s2026_e2000_k1000_m30_seed-2026_mpi-5_solvers-2_islands-2_20261224_160817_945857"
+  },
+  {
+    "case": 6,
+    "seed": 2027,
+    "expression": "sin((-5.228006362915039) - (7.228006362915039) + t) + ((1.066485047340393) * exp(t) * ((0.7254992127418518) + x))",
+    "run_id": "Case7/Rev_fractional_fast_legacy_s2027_e2000_k1000_m30/Case7_label-Rev_fractional_fast_legacy_s2027_e2000_k1000_m30_seed-2027_mpi-5_solvers-2_islands-2_20261224_171844_791115"
+  },
+  {
+    "case": 6,
+    "seed": 2028,
+    "expression": "(((-0.19060780107975006) - t + (-0.19060780107975006) + (-0.19060780107975006)) * (-0.36139920353889465) * (x - (-1.2391144037246704)) * (sin((1.1218972206115723)) - (-3.4287967681884766)))",
+    "run_id": "Case7/Rev_fractional_fast_legacy_s2028_e2000_k1000_m30/Case7_label-Rev_fractional_fast_legacy_s2028_e2000_k1000_m30_seed-2028_mpi-5_solvers-2_islands-2_20261224_173702_316684"
+  }
+]

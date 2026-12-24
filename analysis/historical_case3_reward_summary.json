@@ -1,0 +1,14 @@
+{
+  "case": 3,
+  "seed": 2026,
+  "label": "PaperAccuracy",
+  "source_case": "Case4",
+  "selection_score": 0.0,
+  "reward_quantiles": {
+    "min": 0.0099999999999,
+    "median": 0.9099999999999,
+    "p95": 0.9099999999999,
+    "max": 1000000000.8999999
+  },
+  "provenance": "Revision/results/historical/old_results_report.json; archived summary, not a new raw-log recalculation."
+}
