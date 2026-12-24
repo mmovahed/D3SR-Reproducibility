@@ -1,0 +1,126 @@
+% D3SR — proposed framework overview
+% Compile with pdfLaTeX (standalone document); replace Fig1.pdf in Overleaf.
+% Arrows: dashed blue = MPI control; solid teal = MPI evaluation traffic;
+% thin dark gray = local control flow. Two rank groups show one representative
+% workflow each, not a particular experimental process count.
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{263748}
+\definecolor{muted}{HTML}{4B5D6A}
+\definecolor{rootc}{HTML}{365477}
+\definecolor{rootbg}{HTML}{F0F4F9}
+\definecolor{workc}{HTML}{226D63}
+\definecolor{workbg}{HTML}{EFF7F4}
+\definecolor{solvc}{HTML}{3E618D}
+\definecolor{solvbg}{HTML}{F1F5FA}
+\definecolor{traffic}{HTML}{146C73}
+\definecolor{cachec}{HTML}{98602A}
+\definecolor{cachebg}{HTML}{FFF7E9}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1cm,y=-1cm,
+    font=\sffamily\fontsize{9}{10.5}\selectfont,
+    every node/.style={text=ink,align=center},
+    local/.style={-{Stealth[length=2.0mm,width=1.35mm]},draw=muted,line width=.65pt,rounded corners=2pt},
+    eval/.style={-{Stealth[length=2.8mm,width=1.8mm]},draw=traffic,line width=1.05pt,rounded corners=2pt},
+    coord/.style={{Stealth[length=2.4mm,width=1.6mm]}-{Stealth[length=2.4mm,width=1.6mm]},draw=rootc,dashed,line width=.8pt},
+    rbox/.style={draw=rootc!52,fill=white,rounded corners=2pt,line width=.55pt,minimum height=8mm,text width=4.75cm,inner sep=3pt},
+    wbox/.style={draw=workc!64,fill=white,rounded corners=2pt,line width=.6pt,text width=4.85cm,minimum height=8.2mm,inner sep=2.5pt},
+    sbox/.style={draw=solvc!64,fill=white,rounded corners=2pt,line width=.6pt,text width=5.8cm,minimum height=8mm,inner sep=2.5pt},
+    missbox/.style={draw=solvc!64,fill=white,rounded corners=2pt,line width=.6pt,text width=3.45cm,minimum height=8mm,inner sep=2.5pt},
+    cachebox/.style={draw=cachec!80,fill=cachebg,rounded corners=2pt,line width=.65pt,inner sep=3pt},
+    smalltext/.style={font=\sffamily\fontsize{8.5}{10}\selectfont,text=muted},
+    head/.style={font=\sffamily\bfseries\fontsize{11}{12}\selectfont,text=white},
+    subhead/.style={font=\sffamily\fontsize{9}{11}\selectfont,text=white}
+]
+% Root: global coordination (not numerical optimization).
+\filldraw[fill=rootbg,draw=rootc!70,rounded corners=4pt,line width=.75pt] (0,0) rectangle (17.7,1.90);
+\fill[rootc,rounded corners=3pt] (0.03,.03) rectangle (17.67,.61);
+\node[head,anchor=west] at (.23,.32) {Root coordinator (rank 0)};
+\node[subhead,anchor=east] at (17.47,.32) {Global coordination};
+\node[rbox] (initial) at (2.99,1.24) {Initialize common DDQN weights\\\textbf{Distribute to Workers}};
+\node[rbox] (archive) at (8.85,1.24) {Global novelty archive\\\(h(\mathcal E)\mapsto\text{seen / unseen}\)};
+\node[rbox] (control) at (14.71,1.24) {Optional island migration\\Collect statistics; stop Solvers};
+
+% MPI control traffic. Direction of individual messages is specified in labels.
+\draw[coord] (1.42,1.90) -- (1.42,3.54);
+\node[smalltext,anchor=west,align=left,text width=6.9cm] at (1.62,2.72)
+{Initial weights / novelty reply $\downarrow$\\Hash query / final report $\uparrow$\\Optional policy migration $\updownarrow$};
+\draw[coord] (13.05,1.90) -- (13.05,3.54);
+\node[smalltext,anchor=west,align=left] at (13.27,2.72)
+{Stop message $\downarrow$\\Solver statistics $\uparrow$};
+
+% Rank group containers. The interior represents one rank of each group.
+\filldraw[fill=workbg,draw=workc!85,rounded corners=4pt,line width=.8pt] (0,3.54) rectangle (6.72,12.02);
+\fill[workc,rounded corners=3pt] (.03,3.57) rectangle (6.69,4.41);
+\node[head] at (3.36,3.82) {Worker ranks ($N_W$)};
+\node[subhead] at (3.36,4.15) {Independent DDQN-guided symbolic search};
+
+\filldraw[fill=solvbg,draw=solvc!85,rounded corners=4pt,line width=.8pt] (10.13,3.54) rectangle (17.7,12.02);
+\fill[solvc,rounded corners=3pt] (10.16,3.57) rectangle (17.67,4.41);
+\node[head] at (13.915,3.82) {Solver ranks ($N_S$)};
+\node[subhead] at (13.915,4.15) {Independent physics-informed evaluations};
+
+% Worker: all learning state stays local.
+\node[wbox] (state) at (3.49,4.98) {Encode action history\\Select $\epsilon$-greedy DDQN action};
+\node[wbox] (cfg) at (3.49,6.01) {CFG decoding and structural hash\\Query Root for novelty};
+\node[wbox] (route) at (3.49,7.06) {Select Solver\\Hash (default) / round-robin};
+\node[wbox,draw=workc!42,fill=workbg!20!white] (wait) at (3.49,8.48) {Wait for evaluation};
+\node[wbox] (reward) at (3.49,10.03) {Reward from evaluation loss\\and novelty flag};
+\node[wbox] (learn) at (3.49,11.22) {Local replay memory\\DDQN update};
+\draw[local] (state) -- (cfg);
+\draw[local] (cfg) -- (route);
+\draw[local] (route) -- (wait);
+\draw[local] (wait) -- (reward);
+\draw[local] (reward) -- (learn);
+\draw[local] (learn.west) -- (.38,11.22) -- (.38,4.98) -- (state.west);
+\node[smalltext,rotate=90,fill=workbg,inner sep=2pt] at (.38,8.12) {Next action / episode};
+
+% Solver: decode the received sequence; lookup precedes all validity checks.
+\node[sbox] (decode) at (13.915,4.98) {Decode received action sequence\\Compute structural hash $h(\mathcal E)$};
+\node[sbox,cachebox,text width=5.8cm] (lookup) at (13.915,6.01) {Local LRU cache lookup\\$h(\mathcal E)\in\operatorname{dom}(\mathcal C_s)$?};
+\draw[local] (decode) -- (lookup);
+
+% Separate cache hit and miss paths. Misses include rejected requests.
+\node[cachebox,text width=1.94cm,minimum height=1.13cm] (hit) at (11.57,7.35)
+{Reuse result\\Refresh LRU};
+\node[missbox] (check) at (15.02,7.35) {Grammar validity check\\Preliminary screen};
+\node[missbox] (fit) at (15.02,8.65) {Physics-informed fit\\PDE, IC and BC loss};
+\node[missbox,cachebox,text width=3.45cm] (insert) at (15.02,10.03) {Store outcome in LRU\\Evict least recent if full};
+\draw[local] (lookup.south) -- (13.915,6.67) -| (hit.north)
+    ;
+\draw[local] (lookup.south) -- (13.915,6.67) -| (check.north)
+    ;\node[smalltext,text=cachec,fill=solvbg,inner sep=1pt] at (12.75,6.67) {Hit};\node[smalltext,fill=solvbg,inner sep=1pt] at (14.80,6.67) {Miss};
+\draw[local] (check.south) -- (fit.north)
+    node[midway,smalltext,right,inner sep=1pt] {Pass};
+\draw[local] (fit.south) -- (insert.north);
+% The rejection bypass stores the penalty without running the optimizer.
+\draw[local] (check.east) -- (17.35,7.35) -- (17.35,10.03) -- (insert.east);
+\node[smalltext,rotate=90,fill=solvbg,inner sep=1.5pt] at (17.35,8.69) {Reject: penalty};
+\node[sbox] (return) at (13.915,11.22) {Return loss, result and evaluation status};
+\draw[local] (insert.south) -- (return.north -| insert.center);
+\draw[local] (hit.south) -- (return.north -| hit.center);
+
+% Actual request/reply traffic, Worker -> chosen Solver (not via Root).
+\draw[eval] (route.east) -- (9.70,7.06) -- (9.70,4.98) -- (decode.west);
+\node[font=\sffamily\bfseries\fontsize{9}{11}\selectfont,text=traffic,text width=2.64cm,anchor=south] at (8.22,6.96)
+{Evaluation\\request};
+\node[smalltext,text=traffic,text width=2.64cm,anchor=north] at (8.22,7.20) {Action sequence};
+\draw[eval] (return.west) -- (9.70,11.22) -- (9.70,10.03) -- (reward.east);
+\node[font=\sffamily\bfseries\fontsize{9}{11}\selectfont,text=traffic,text width=2.52cm,anchor=south] at (8.10,9.91) {Evaluation\\response};
+\node[smalltext,text=traffic,text width=2.52cm,anchor=north] at (8.1,10.28) {Loss, result or penalty\\Evaluation status};
+
+% Legend (matches manuscript caption). Local arrows are neutral gray.
+\draw[eval] (.22,12.58) -- (1.05,12.58);
+\node[smalltext,anchor=west] at (1.18,12.58) {MPI evaluation traffic};
+\draw[coord] (5.62,12.58) -- (6.45,12.58);
+\node[smalltext,anchor=west] at (6.58,12.58) {MPI coordination};
+\draw[local] (10.45,12.58) -- (11.28,12.58);
+\node[smalltext,anchor=west] at (11.42,12.58) {Local control flow};
+\node[smalltext,anchor=east] at (17.68,12.58) {$P=1+N_W+N_S$};
+\end{tikzpicture}
+\end{document}
