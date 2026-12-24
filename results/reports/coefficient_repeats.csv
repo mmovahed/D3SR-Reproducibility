@@ -1,0 +1,7 @@
+case,expression,seed,epochs,initial,loss,solution,optimizer_started,optimization_failed
+3,x * exp(w_0 * t),2026,1000,[1.0],0.004528797377133742,x * exp((-0.7615671157836914) * t),True,False
+3,x * exp(w_0 * t),2027,1000,[1.0],0.004528797377133742,x * exp((-0.7615671157836914) * t),True,False
+3,x * exp(w_0 * t),2028,1000,[1.0],0.004528797377133742,x * exp((-0.7615671157836914) * t),True,False
+5,x * x * exp(w_0 * t),2026,1000,[1.0],3.605406249972739e-12,x * x * exp((0.9999998807907104) * t),True,False
+5,x * x * exp(w_0 * t),2027,1000,[1.0],3.605406249972739e-12,x * x * exp((0.9999998807907104) * t),True,False
+5,x * x * exp(w_0 * t),2028,1000,[1.0],3.605406249972739e-12,x * x * exp((0.9999998807907104) * t),True,False

@@ -1,0 +1,45 @@
+
+=== verify_policy.py ===
+legacy mean loss 0.030603803063665207 mean test MAE 0.024923660159022823
+random mean loss 0.012558093653448546 mean test MAE 0.015450133375547584
+PASS: verified all six archived runs and per-episode exploration schedules.
+
+=== verify_cache.py ===
+PASS: six paired cache runs, six corrected fractional runs
+Matched actions: 15768 reward differences: 8
+
+=== verify_reward.py ===
+PASS: 9 runs, 222255 logged actions. Formula checked; no training.
+2 15768 0.9099999999999 0.9099999999999 221.70917171018942 221.66047451860217 0 221.70917171018942
+5 103267 0.9099999999999 0.9099999999999 986325617.405767 999987.0362275431 1 1000.9
+6 103220 0.9099999999999 0.9099999999999 19.146376278685267 19.146043687430726 0 19.146376278685267
+
+=== verify_novelty.py ===
+PASS: six novelty runs, independent selected-expression test, and configuration pairing.
+
+=== verify_routing.py ===
+PASS: six instrumented runs, 12 Solver rows, matched actions and configuration checks.
+
+=== verify_classical_test.py ===
+1 2026 ResidualRerun online_summary MAE 7.1706389972321636e-09 PDE 1.3711997636411344e-16 IC 0.0 BC 2.735663459893856e-16
+1 2026 ResidualRerun audit_hash_tie MAE 0.0 PDE 0.0 IC 0.0 BC 0.0
+1 2027 ResidualRerun online_summary MAE 1.564339485613304e-09 PDE 9.834551105785353e-18 IC 3.255936037564608e-18 BC 9.834551105785353e-18
+1 2027 ResidualRerun audit_hash_tie MAE 1.8244695275744922e-17 PDE 0.0 IC 0.0 BC 0.0
+1 2028 ResidualRerun online_summary MAE 0.0 PDE 0.0 IC 0.0 BC 0.0
+1 2028 ResidualRerun audit_hash_tie MAE 0.0 PDE 0.0 IC 0.0 BC 0.0
+2 2026 PaperAccuracy online_summary MAE 0.015577610952883493 PDE 0.004687048790905669 IC 0.0 BC 0.0015412412528906063
+2 2026 PaperSeeds online_summary MAE 0.015577610952883493 PDE 0.004687048790905669 IC 0.0 BC 0.0015412412528906063
+2 2027 PaperSeeds online_summary MAE 0.00855985216193832 PDE 0.003848415792570203 IC 0.0 BC 0.00036624035982055827
+2 2028 PaperSeeds online_summary MAE 0.008559853147909916 PDE 0.003848415628250295 IC 0.0 BC 0.0003662404406786294
+3 2026 PaperAccuracy online_summary MAE 0.0 PDE 0.0 IC 0.0 BC 0.0
+4 2026 PaperAccuracy online_summary MAE 0.02614999108178578 PDE 0.049922549875962716 IC 0.0 BC 0.00792731700281072
+Recorded score vs float64 residual: median absolute error 5.4483620948175826e-08 vs reference MAE 1.1772597041130033 finite 1519 of 1519
+PASS: independent test and ranking score audit.
+
+=== reproduce_mass.py ===
+PASS: 12 selected expressions, 1212 time samples; all diagnostics match archived audit.
+
+=== reproduce_revision_figures.py ===
+Wrote Fig4_Ablations, Fig5_SolverLoad, Fig6_FractionalMass (PDF and PNG).
+
+PASS: requested offline reproductions completed. Outputs: <repository-root>/regenerated

@@ -1,0 +1,78 @@
+{
+  "design": "paired original guard vs opt-in local guard; all other run settings held fixed",
+  "limitations": [
+    "Novelty order may differ under asynchronous MPI; exact search trace is measured, not assumed.",
+    "Counts of evaluation messages exclude root novelty and other MPI traffic.",
+    "Routed cache hit rate has a different denominator from baseline.",
+    "Single seed gives a pilot, not a population speedup estimate."
+  ],
+  "group": "filter",
+  "episodes": 2000,
+  "epochs": 1000,
+  "max_steps": 30,
+  "pairs": [
+    {
+      "seed": 2026,
+      "baseline": {
+        "path": "Fokker_Plank\\Case3\\Rev_filter_legacy_s2026_e2000_k1000_m30\\Case3_label-Rev_filter_legacy_s2026_e2000_k1000_m30_seed-2026_mpi-5_solvers-2_islands-2_20261224_143827_911104",
+        "local_filter": false,
+        "generated_actions": 34877,
+        "local_rejections": 0,
+        "local_rejection_fraction": 0.0,
+        "original_guard_rejection_fraction": 0.9544112165610574,
+        "solver_requests": 34877,
+        "solver_evaluation_messages": 69754,
+        "cache_hits": 14375,
+        "routed_cache_hit_rate": 0.4121627433552198,
+        "cache_hits_per_generated_action": 0.4121627433552198,
+        "optimizer_starts": 632,
+        "avoided_optimizer_starts": 0,
+        "wall_seconds": 1161.4620294999331,
+        "selection_score": 0.006276975851505995,
+        "best_expression": "x - (t * x) * (((0.4439181685447693) + (0.4439181685447693)) + (t * (-0.3226018249988556)))",
+        "test_mae": 0.01557761095288349,
+        "test_residual_mse": 0.004687048790905668,
+        "request_accounting_consistent": true,
+        "completed_run_candidates": 1
+      },
+      "filtered": {
+        "path": "Fokker_Plank\\Case3\\Rev_filter_local_filter_s2026_e2000_k1000_m30\\Case3_label-Rev_filter_local_filter_s2026_e2000_k1000_m30_seed-2026_mpi-5_solvers-2_islands-2_20261224_145759_637683",
+        "local_filter": true,
+        "generated_actions": 34935,
+        "local_rejections": 33340,
+        "local_rejection_fraction": 0.9543437813081437,
+        "original_guard_rejection_fraction": 0.9543437813081437,
+        "solver_requests": 1595,
+        "solver_evaluation_messages": 3190,
+        "cache_hits": 184,
+        "routed_cache_hit_rate": 0.11536050156739812,
+        "cache_hits_per_generated_action": 0.005266924287963361,
+        "optimizer_starts": 632,
+        "avoided_optimizer_starts": 0,
+        "wall_seconds": 873.4406192000024,
+        "selection_score": 0.006276975851505995,
+        "best_expression": "x - (t * x) * (((0.4439181685447693) + (0.4439181685447693)) + (t * (-0.3226018249988556)))",
+        "test_mae": 0.01557761095288349,
+        "test_residual_mse": 0.004687048790905668,
+        "request_accounting_consistent": true,
+        "completed_run_candidates": 1
+      },
+      "trace": {
+        "union_action_keys": 40682,
+        "common_action_keys": 29130,
+        "matching_expression_actions": 24325,
+        "matching_loss_given_same_expression": 24325,
+        "matching_reward_given_same_expression": 24258,
+        "matching_novelty_given_same_expression": 24258,
+        "matching_solution_given_same_expression": 24325,
+        "matching_planned_solver_given_same_expression": 24325,
+        "identical_expression_trace": false,
+        "identical_expression_and_loss_trace": false,
+        "identical_expression_and_reward_trace": false
+      },
+      "actual_solver_request_reduction_fraction": 0.9542678556068469,
+      "within_filtered_run_local_rejection_fraction": 0.9543437813081437,
+      "observed_wall_speedup": 1.329754998758512
+    }
+  ]
+}

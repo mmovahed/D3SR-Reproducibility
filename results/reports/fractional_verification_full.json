@@ -1,0 +1,287 @@
+{
+  "passed": true,
+  "torch_version": "2.6.0+cu118",
+  "records": [
+    {
+      "manuscript_case": 5,
+      "source_case": 6,
+      "expression": "x + w_0 * t + w_1 * x * x * t",
+      "epochs": 1,
+      "lr": 0,
+      "reference": {
+        "loss": 1.5461272886985178e-11,
+        "coefficients": [
+          1.0,
+          1.0
+        ],
+        "gradients": [
+          1.8453022221365245e-07,
+          1.0979789522025385e-08
+        ],
+        "seconds": 1.3648814000189304
+      },
+      "fast": {
+        "loss": 1.5461272886985178e-11,
+        "coefficients": [
+          1.0,
+          1.0
+        ],
+        "gradients": [
+          1.8453010852681473e-07,
+          1.0979761100315955e-08
+        ],
+        "seconds": 0.0025382000021636486
+      },
+      "passed": true,
+      "loss_ok": true,
+      "gradients_ok": true,
+      "coefficients_ok": true,
+      "speedup": 537.7359541625793
+    },
+    {
+      "manuscript_case": 5,
+      "source_case": 6,
+      "expression": "x + w_0 * t + w_1 * x * x * t",
+      "epochs": 50,
+      "lr": 1,
+      "reference": {
+        "loss": 0.0066877990029752254,
+        "coefficients": [
+          1.0624403953552246,
+          0.9865843653678894
+        ],
+        "gradients": [
+          0.30577531456947327,
+          0.31068143248558044
+        ],
+        "seconds": 0.12326479982584715
+      },
+      "fast": {
+        "loss": 0.006687825080007315,
+        "coefficients": [
+          1.0624401569366455,
+          0.9865838885307312
+        ],
+        "gradients": [
+          0.3057747483253479,
+          0.3106742799282074
+        ],
+        "seconds": 0.09408179996535182
+      },
+      "passed": true,
+      "loss_ok": true,
+      "gradients_ok": true,
+      "coefficients_ok": true,
+      "speedup": 1.3101875163022259
+    },
+    {
+      "manuscript_case": 5,
+      "source_case": 6,
+      "expression": "x + w_0 * sin(t) * sin(x)",
+      "epochs": 1,
+      "lr": 0,
+      "reference": {
+        "loss": 7.848230838775635,
+        "coefficients": [
+          1.0
+        ],
+        "gradients": [
+          -1.2934836149215698
+        ],
+        "seconds": 0.005826399894431233
+      },
+      "fast": {
+        "loss": 7.848230838775635,
+        "coefficients": [
+          1.0
+        ],
+        "gradients": [
+          -1.2934837341308594
+        ],
+        "seconds": 0.003272400004789233
+      },
+      "passed": true,
+      "loss_ok": true,
+      "gradients_ok": true,
+      "coefficients_ok": true,
+      "speedup": 1.7804669007163434
+    },
+    {
+      "manuscript_case": 5,
+      "source_case": 6,
+      "expression": "x + w_0 * sin(t) * sin(x)",
+      "epochs": 50,
+      "lr": 1,
+      "reference": {
+        "loss": 7.4699225425720215,
+        "coefficients": [
+          1.5560803413391113
+        ],
+        "gradients": [
+          -0.04106950759887695
+        ],
+        "seconds": 0.13949099997989833
+      },
+      "fast": {
+        "loss": 7.4699225425720215,
+        "coefficients": [
+          1.5560804605484009
+        ],
+        "gradients": [
+          -0.04106971621513367
+        ],
+        "seconds": 0.08447919995523989
+      },
+      "passed": true,
+      "loss_ok": true,
+      "gradients_ok": true,
+      "coefficients_ok": true,
+      "speedup": 1.6511875118822819
+    },
+    {
+      "manuscript_case": 6,
+      "source_case": 7,
+      "expression": "(1+x) * (1+w_0*t+w_1*t*t)",
+      "epochs": 1,
+      "lr": 0,
+      "reference": {
+        "loss": 0.049676552414894104,
+        "coefficients": [
+          1.0,
+          1.0
+        ],
+        "gradients": [
+          0.019504735246300697,
+          0.33730781078338623
+        ],
+        "seconds": 0.006527499994263053
+      },
+      "fast": {
+        "loss": 0.049676552414894104,
+        "coefficients": [
+          1.0,
+          1.0
+        ],
+        "gradients": [
+          0.019504737108945847,
+          0.33730781078338623
+        ],
+        "seconds": 0.004293900215998292
+      },
+      "passed": true,
+      "loss_ok": true,
+      "gradients_ok": true,
+      "coefficients_ok": true,
+      "speedup": 1.520179712128096
+    },
+    {
+      "manuscript_case": 6,
+      "source_case": 7,
+      "expression": "(1+x) * (1+w_0*t+w_1*t*t)",
+      "epochs": 50,
+      "lr": 1,
+      "reference": {
+        "loss": 0.06141721457242966,
+        "coefficients": [
+          1.152019739151001,
+          0.9081152677536011
+        ],
+        "gradients": [
+          1.1129605770111084,
+          1.0240554809570312
+        ],
+        "seconds": 0.13600599998608232
+      },
+      "fast": {
+        "loss": 0.06141692027449608,
+        "coefficients": [
+          1.1520196199417114,
+          0.9081153869628906
+        ],
+        "gradients": [
+          1.1129610538482666,
+          1.024057149887085
+        ],
+        "seconds": 0.08348609996028244
+      },
+      "passed": true,
+      "loss_ok": true,
+      "gradients_ok": true,
+      "coefficients_ok": true,
+      "speedup": 1.629085560959077
+    },
+    {
+      "manuscript_case": 6,
+      "source_case": 7,
+      "expression": "w_0*x*t + w_1*exp(-t)*x",
+      "epochs": 1,
+      "lr": 0,
+      "reference": {
+        "loss": 21.72430419921875,
+        "coefficients": [
+          1.0,
+          1.0
+        ],
+        "gradients": [
+          -8.2862548828125,
+          -1.3368067741394043
+        ],
+        "seconds": 0.0061218999326229095
+      },
+      "fast": {
+        "loss": 21.72430419921875,
+        "coefficients": [
+          1.0,
+          1.0
+        ],
+        "gradients": [
+          -8.286253929138184,
+          -1.3368066549301147
+        ],
+        "seconds": 0.0030688000842928886
+      },
+      "passed": true,
+      "loss_ok": true,
+      "gradients_ok": true,
+      "coefficients_ok": true,
+      "speedup": 1.9948839169930859
+    },
+    {
+      "manuscript_case": 6,
+      "source_case": 7,
+      "expression": "w_0*x*t + w_1*exp(-t)*x",
+      "epochs": 50,
+      "lr": 1,
+      "reference": {
+        "loss": 11.467273712158203,
+        "coefficients": [
+          3.3669793605804443,
+          0.904729425907135
+        ],
+        "gradients": [
+          -0.5025453567504883,
+          0.15151119232177734
+        ],
+        "seconds": 0.1608145998325199
+      },
+      "fast": {
+        "loss": 11.46727180480957,
+        "coefficients": [
+          3.3669793605804443,
+          0.9047293663024902
+        ],
+        "gradients": [
+          -0.5025448799133301,
+          0.1515088528394699
+        ],
+        "seconds": 0.0871988998260349
+      },
+      "passed": true,
+      "loss_ok": true,
+      "gradients_ok": true,
+      "coefficients_ok": true,
+      "speedup": 1.8442273945353793
+    }
+  ],
+  "note": "Matched corrected-reference vs optimized implementations; microbenchmark only."
+}

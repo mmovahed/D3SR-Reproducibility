@@ -1,0 +1,51 @@
+{
+  "stage": "pilot",
+  "seed": 2026,
+  "requested_cases": [
+    5,
+    6
+  ],
+  "completed": true,
+  "runs": [
+    {
+      "manuscript_case": 5,
+      "source_case": 6,
+      "backend": "fast",
+      "episodes": 60,
+      "fp_epochs": 1000,
+      "wall_seconds": 19.565176100004464,
+      "wall_minutes": 0.32608626833340776,
+      "generated_actions": 1039,
+      "solver_requests": 1039,
+      "optimizer_starts": 21,
+      "optimizer_successes": 18,
+      "optimizer_service_seconds": 17.467019099509344,
+      "median_fit_seconds": 0.7991874001454562,
+      "extrapolated_2000_hours": 0.1811590379630043,
+      "best_loss": "2.991337776184082",
+      "best_solution": "u(x) = (0.8750460147857666) + ((exp(x) * sin(t)) * (exp((-2.369032144546509)) - (0.6084796190261841) + (1.3915196657180786)))",
+      "source_directory": "Fokker_Plank\\Case6\\Rev_fractional_fast_legacy_s2026_e60_k1000_m30\\Case6_label-Rev_fractional_fast_legacy_s2026_e60_k1000_m30_seed-2026_mpi-5_solvers-2_islands-2_20261224_154625_549974",
+      "estimate_note": "Linear rough projection; not a measured runtime. Unavailable if fewer than 5 actual optimizer starts."
+    },
+    {
+      "manuscript_case": 6,
+      "source_case": 7,
+      "backend": "fast",
+      "episodes": 60,
+      "fp_epochs": 1000,
+      "wall_seconds": 26.676832099910825,
+      "wall_minutes": 0.4446138683318471,
+      "generated_actions": 1039,
+      "solver_requests": 1039,
+      "optimizer_starts": 21,
+      "optimizer_successes": 18,
+      "optimizer_service_seconds": 23.838087300071493,
+      "median_fit_seconds": 1.0133485000114888,
+      "extrapolated_2000_hours": 0.24700770462880392,
+      "best_loss": "5.642536640167236",
+      "best_solution": "u(x) = x - (-1.28079354763031) * (x + (t + (1.111387848854065))) - x",
+      "source_directory": "Fokker_Plank\\Case7\\Rev_fractional_fast_legacy_s2026_e60_k1000_m30\\Case7_label-Rev_fractional_fast_legacy_s2026_e60_k1000_m30_seed-2026_mpi-5_solvers-2_islands-2_20261224_154649_521065",
+      "estimate_note": "Linear rough projection; not a measured runtime. Unavailable if fewer than 5 actual optimizer starts."
+    }
+  ]
+}

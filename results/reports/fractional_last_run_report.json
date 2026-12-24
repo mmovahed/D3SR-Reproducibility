@@ -1,0 +1,30 @@
+{
+  "stage": "full",
+  "seed": 2028,
+  "requested_cases": [
+    6
+  ],
+  "completed": true,
+  "runs": [
+    {
+      "manuscript_case": 6,
+      "source_case": 7,
+      "backend": "fast",
+      "episodes": 2000,
+      "fp_epochs": 1000,
+      "wall_seconds": 1275.8694632998668,
+      "wall_minutes": 21.26449105499778,
+      "generated_actions": 34138,
+      "solver_requests": 34138,
+      "optimizer_starts": 614,
+      "optimizer_successes": 512,
+      "optimizer_service_seconds": 1049.5845274999738,
+      "median_fit_seconds": 1.9378800499252975,
+      "extrapolated_2000_hours": 0.354408184249963,
+      "best_loss": "0.644904375076294",
+      "best_solution": "u(x) = (((-0.19060780107975006) - t + (-0.19060780107975006) + (-0.19060780107975006)) * (-0.36139920353889465) * (x - (-1.2391144037246704)) * (sin((1.1218972206115723)) - (-3.4287967681884766)))",
+      "source_directory": "Fokker_Plank\\Case7\\Rev_fractional_fast_legacy_s2028_e2000_k1000_m30\\Case7_label-Rev_fractional_fast_legacy_s2028_e2000_k1000_m30_seed-2028_mpi-5_solvers-2_islands-2_20261224_173702_316684",
+      "estimate_note": "Linear rough projection; not a measured runtime. Unavailable if fewer than 5 actual optimizer starts."
+    }
+  ]
+}
