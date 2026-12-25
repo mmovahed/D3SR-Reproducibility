@@ -1,7 +1,12 @@
-# D3SR — research code and reproducibility data
+# A Cache-Aware Distributed Framework for Physics-Informed Symbolic Solution Discovery of Fokker–Planck Equations
+
+**Mahdi Movahedian Moghaddam and Kourosh Parand**
+
+Research code and reproducibility data for the manuscript.
 
 This repository provides the implementation, recorded experiment configurations,
-raw outputs, validation scripts, and figure-generation code for the D3SR study.
+raw outputs, validation scripts, and figure-generation code for the cache-aware
+distributed symbolic-discovery framework described in the manuscript.
 The manuscript and correspondence are not included.
 
 ## Repository layout
@@ -79,5 +84,7 @@ cluster wrappers and article files are excluded from this public snapshot.
 
 ## Citation
 
-Use the associated published D3SR article citation when reporting results.
+When referring to this work, use the manuscript title and authors listed above.
+The historical project identifier is retained in archived paths and source
+snapshots for provenance and reproducibility.
 No article DOI or open-source license is asserted by this snapshot.
