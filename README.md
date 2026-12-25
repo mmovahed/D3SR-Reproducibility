@@ -13,7 +13,8 @@ The manuscript and correspondence are not included.
 
 | Directory | Contents |
 | --- | --- |
-| `code/original/` | Original implementation and utilities (source Cases 1–7). |
+| `benchmarks/` | Paper-facing experiment entrypoints: manuscript Cases 1–6. |
+| `code/original/` | Archived original implementation and utilities (original source numbering). |
 | `code/legacy_revision/` | Original-policy revision experiments. |
 | `code/filter_revision/` | Optional local-filter experiments. |
 | `code/fractional_revision/` | Corrected fractional objectives and fast evaluation backend. |
@@ -25,11 +26,23 @@ The manuscript and correspondence are not included.
 | `figures/` | Archived result graphics and editable framework diagram. |
 | `tools/` | Integrity verification and offline reproduction entrypoints. |
 
-Code snapshots are separate deliberately; they must not be combined into
-one new implementation. The historical Case 1 reference-ranked criterion and
-earlier fractional objectives are superseded, not revised benchmark evidence.
-Manuscript Cases 1–6 correspond to source Cases 1, 3, 4, 5, 6, 7.
-Original Case 2 is included for archival completeness.
+The six manuscript cases are the active benchmark interface in `benchmarks/`.
+Implementation snapshots are retained separately in `code/` to reproduce recorded
+experiments exactly. The historical Case 1 reference-ranked criterion and earlier
+fractional objectives are superseded. Source numbering is preserved only in
+archived implementations and experiment provenance:
+
+| Manuscript case | Archived source case |
+| --- | --- |
+| 1 | 1 |
+| 2 | 3 |
+| 3 | 4 |
+| 4 | 5 |
+| 5 | 6 |
+| 6 | 7 |
+
+Original source Case 2 was not a manuscript benchmark; its original code and
+recorded result remain in the archive and are not exposed as an active benchmark.
 
 ## Reproduce the reported analyses (no training)
 
@@ -56,13 +69,17 @@ The original runs used Windows, Python 3.11 and PyTorch (recorded per run);
 an equivalent compatible environment is needed, not a byte-identical machine.
 
 ```bash
-python analysis/replay_run.py --list
-python analysis/replay_run.py --id 1
+python benchmarks/Case1/Main.py --list
+python benchmarks/Case1/Main.py --id 94
+python benchmarks/Case2/Main.py --list
 ```
 
-The second command is a dry run. Choose a record with an active status.
-Only add `--execute` when you intend to launch the recorded experiment.
-Historical superseded runs require explicit opt-in. The configuration index
+The second command is a dry run. The same interface is available in all six
+case directories, or through `python benchmarks/run.py --case 1 --list`.
+The lists expose active recorded experiments (including reported ablations),
+and exclude superseded objectives and pilot/smoke runs. Add `--execute` only
+when you intend to launch the selected experiment. For archival replay, use
+`python analysis/replay_run.py --list`; superseded runs require explicit opt-in. The configuration index
 contains 96 records: 60 historical, 32 completed revision, and four
 pilot/smoke configuration records (not part of the final result counts).
 The underlying private, machine-specific PBS launchers are not necessary for
