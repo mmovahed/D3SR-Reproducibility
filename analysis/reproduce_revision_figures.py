@@ -1,4 +1,4 @@
-"""Generate the three manuscript figures added for R1-C10 from archived CSVs.
+"""Generate the manuscript figures from archived CSVs.
 No MPI, training, or access to the original raw logs is needed.
 Usage: python reproduce_revision_figures.py --out figures
 Dependencies: matplotlib, numpy; standard library.
@@ -106,7 +106,7 @@ def mass(root,out):
     rows=read(root,'mass_trajectories.csv')
     fig,axs=plt.subplots(1,2,figsize=(7.1,2.8),layout='constrained')
     for a,c in zip(axs,[5,6]):
-        panel(a,f'({"a" if c==5 else "b"}) Corrected Case {c}')
+        panel(a,f'({"a" if c==5 else "b"}) Case {c}')
         colors=[NAVY,ORANGE,GREEN];styles=['-','--',':']
         ref=None
         for seed,color,ls in zip(SEEDS,colors,styles):
