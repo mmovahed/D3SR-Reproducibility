@@ -31,7 +31,7 @@ $env:SOLVER_CACHE_MAX='50000'
 $env:NUM_ISLANDS='2'
 ```
 
-Case7 defaults to more episodes and fewer max steps. Use its default settings
+Case6 defaults to more episodes and fewer max steps. Use its default settings
 for the final paper run unless a controlled comparison requires identical
 budgets.
 

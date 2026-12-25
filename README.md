@@ -14,7 +14,7 @@ The manuscript and correspondence are not included.
 | Directory | Contents |
 | --- | --- |
 | `benchmarks/` | Paper-facing experiment entrypoints: manuscript Cases 1–6. |
-| `code/original/` | Archived original implementation and utilities (original source numbering). |
+| `code/original/` | Original implementation and utilities (manuscript-numbered folders). |
 | `code/legacy_revision/` | Original-policy revision experiments. |
 | `code/filter_revision/` | Optional local-filter experiments. |
 | `code/fractional_revision/` | Corrected fractional objectives and fast evaluation backend. |
@@ -29,8 +29,10 @@ The manuscript and correspondence are not included.
 The six manuscript cases are the active benchmark interface in `benchmarks/`.
 Implementation snapshots are retained separately in `code/` to reproduce recorded
 experiments exactly. The historical Case 1 reference-ranked criterion and earlier
-fractional objectives are superseded. Source numbering is preserved only in
-archived implementations and experiment provenance:
+fractional objectives are superseded. All implementation case directories now use manuscript numbering, including
+all five source variants. The recorded source-case identifiers inside original
+logs and configuration metadata remain unchanged for provenance and exact audits:
+
 
 | Manuscript case | Archived source case |
 | --- | --- |
@@ -43,6 +45,11 @@ archived implementations and experiment provenance:
 
 Original source Case 2 was not a manuscript benchmark; its original code and
 recorded result remain in the archive and are not exposed as an active benchmark.
+In each source variant it resides at `archive/SourceCase2/Main.py`.
+The `source_entrypoint` field uses current file paths;
+`original_source_entrypoint` and the recorded configuration preserve the
+original identifiers. Only folder paths and launch/output routing were changed;
+no numerical objective, model, or raw result was altered.
 
 ## Reproduce the reported analyses (no training)
 
@@ -73,6 +80,12 @@ python benchmarks/Case1/Main.py --list
 python benchmarks/Case1/Main.py --id 94
 python benchmarks/Case2/Main.py --list
 ```
+
+Recorded configurations take precedence over defaults in the original source.
+In particular, the last fractional case historically defaults to 20,000
+episodes and 15 steps, but every reported full-budget run explicitly sets
+`FP_RL_EPISODES=2000`, `FP_MAX_STEPS=30`, and `FP_EPOCHS=1000`. Use the
+recorded benchmark interface rather than executing an unconfigured Main.py.
 
 The second command is a dry run. The same interface is available in all six
 case directories, or through `python benchmarks/run.py --case 1 --list`.

@@ -13,12 +13,11 @@ in place unless an explicit archival or cleanup step is planned.
 | Case | Type | Main validation signal | Default label | Default episodes | Default max steps |
 | --- | --- | --- | --- | ---: | ---: |
 | Case1 | Classical | exact solution `u(x,t)=x+t` | `Fifth` | 2000 | 30 |
-| Case2 | Backward Kolmogorov | residual plus IC/BC | `Fifth` | 2000 | 30 |
-| Case3 | Nonlinear | residual plus IC/BC | `Fifth` | 2000 | 30 |
-| Case4 | Classical | residual plus IC/BC | `Fifth` | 2000 | 30 |
-| Case5 | Nonlinear | residual plus IC/BC | `Fifth` | 2000 | 30 |
-| Case6 | Time-fractional | residual plus IC/BC | `Third` | 2000 | 30 |
-| Case7 | Time-fractional | residual plus IC/BC | none | 20000 | 15 |
+| Case2 | Nonlinear | residual plus IC/BC | `Fifth` | 2000 | 30 |
+| Case3 | Classical | residual plus IC/BC | `Fifth` | 2000 | 30 |
+| Case4 | Nonlinear | residual plus IC/BC | `Fifth` | 2000 | 30 |
+| Case5 | Time-fractional | residual plus IC/BC | `Third` | 2000 | 30 |
+| Case6 | Time-fractional | residual plus IC/BC | none | 20000 | 15 |
 
 ## How To Run
 

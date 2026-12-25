@@ -4,15 +4,7 @@ import subprocess
 import sys
 
 
-CASE_DIRS = {
-    1: r"Fokker_Plank\Case1",
-    2: r"Fokker_Plank\Case2",
-    3: r"Fokker_Plank\Case3",
-    4: r"Fokker_Plank\Case4",
-    5: r"Fokker_Plank\Case5",
-    6: r"Fokker_Plank\Case6",
-    7: r"Fokker_Plank\Case7",
-}
+CASE_DIRS = {n: os.path.join("Fokker_Plank", f"Case{n}") for n in range(1, 7)}
 
 
 def parse_cases(value):
@@ -45,13 +37,13 @@ def parse_processes(value):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run Fokker-Planck D3SR experiments.")
+    parser = argparse.ArgumentParser(description="Run manuscript-numbered Fokker-Planck experiments.")
     parser.add_argument("--cases", type=parse_cases, default=list(CASE_DIRS),
                         help="Case list such as 1,2,6 or all. Default: all.")
     parser.add_argument("--processes", type=parse_processes, default=[1],
                         help="MPI process counts such as 1,4,8 or 1-12. Default: 1.")
     parser.add_argument("--label", default=None,
-                        help="Output run label. Case1-6 default to their in-file defaults; Case7 defaults to its base folder.")
+                        help="Output run label. Case1-5 default to their in-file labels; Case6 defaults to its base folder.")
     parser.add_argument("--episodes", type=int, default=None,
                         help="Override FP_RL_EPISODES for quick tests or long runs.")
     parser.add_argument("--max-steps", type=int, default=None,

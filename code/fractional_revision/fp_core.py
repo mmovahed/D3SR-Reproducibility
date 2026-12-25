@@ -15,6 +15,7 @@ import torch.nn as nn
 import torch.optim as optim
 from mpi4py import MPI
 
+from case_paths import case_output_directory
 from fp_logging import (
     append_csv,
     append_manifest,
@@ -237,7 +238,7 @@ class ExperimentRuntime:
         self.my_island = self.island_id_of(self.rank) if self.rank in self.worker_ranks else -1
 
         active_solvers = [r for r in self.solver_ranks if r < self.size]
-        base_output_dir = os.path.join("Fokker_Plank", self.case_name, self.run_label)
+        base_output_dir = os.path.join(case_output_directory(self.case_name), self.run_label)
         if self.rank == 0:
             run_info = make_run_dir(
                 self.case_name,

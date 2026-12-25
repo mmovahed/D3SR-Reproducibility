@@ -16,11 +16,12 @@ def main():
     if args.list:
         for i,r in enumerate(records,1):
             c=r['configuration']
-            print(i,r['label'],c['case'],'seed='+c['seed'],'MPI='+c['mpi_size'],r['status'])
+            print(i,r['label'],'Case'+str(r['manuscript_case']),'seed='+c['seed'],'MPI='+c['mpi_size'],r['status'])
         return
     if not args.id or not 1<=args.id<=len(records):p.error('Choose an ID from --list.')
     r=records[args.id-1]; c=r['configuration']
     cwd=ROOT.parent/'code'/r['source_snapshot']; script=cwd/r['source_entrypoint']
+    if not script.is_file():p.error('Missing recorded implementation: '+str(script))
     supplied=c['environment_variables'].copy()
     # Explicitly restore flags and recorded hardware mode, including defaults
     # not present in the historical environment-variable record.

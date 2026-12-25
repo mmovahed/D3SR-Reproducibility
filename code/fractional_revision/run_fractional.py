@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from case_paths import source_case_folder
 from statistics import median
 
 from run_revision import plan, complete, ROOT
@@ -18,7 +19,7 @@ def load_one(path):
 
 
 def get_results(c, label, episodes, backend):
-    root = ROOT / "Fokker_Plank" / ("Case%d" % c) / label
+    root = ROOT / "Fokker_Plank" / source_case_folder(c) / label
     paths = sorted(p for p in root.glob("*/run_config.csv") if p.with_name("summary.csv").exists()
                    and p.with_name("solver_log.csv").exists())
     if not paths:
@@ -92,7 +93,7 @@ def main():
         if not complete(c, label):
             proc_env = os.environ.copy()
             proc_env.update(env)
-            cmd = [args.mpi, "-n", "5", args.python, str(ROOT / "Fokker_Plank" / ("Case%d" % c) / "Main.py")]
+            cmd = [args.mpi, "-n", "5", args.python, str(ROOT / "Fokker_Plank" / source_case_folder(c) / "Main.py")]
             print("START", label, flush=True)
             subprocess.run(cmd, cwd=str(ROOT), env=proc_env, check=True)
         row = get_results(c, label, episodes, args.backend)

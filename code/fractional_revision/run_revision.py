@@ -1,6 +1,7 @@
 """Explicit, resumable experiment groups; no automatic mass submission."""
 import argparse,csv,os,subprocess,sys
 from pathlib import Path
+from case_paths import source_case_folder
 ROOT=Path(__file__).resolve().parent
 MAP={1:1,2:3,3:4,4:5,5:6,6:7}
 ARMS={
@@ -54,7 +55,7 @@ def plan(group,seeds,episodes,epochs,max_steps=30,selected_cases=None):
 def complete(c,label):
     return any(p.stat().st_size>0 and (p.parent/'summary.csv').exists()
                and sum(1 for _ in p.open(encoding='utf-8'))>=2
-               for p in (ROOT/'Fokker_Plank'/('Case%d'%c)/label).glob('*/run_config.csv'))
+               for p in (ROOT/'Fokker_Plank'/source_case_folder(c)/label).glob('*/run_config.csv'))
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--group',choices=GROUPS,required=True)
@@ -84,7 +85,7 @@ def main():
     if args.group=='smoke' and not args.dry_run:
         subprocess.run([args.python,'smoke_physics.py'],cwd=str(ROOT),check=True)
     for c,label,env in rows:
-        cmd=[args.mpi,'-n','5',args.python,str(ROOT/'Fokker_Plank'/('Case%d'%c)/'Main.py')]
+        cmd=[args.mpi,'-n','5',args.python,str(ROOT/'Fokker_Plank'/source_case_folder(c)/'Main.py')]
         print('Case%d'%c,label,flush=True)
         if args.dry_run:continue
         if not args.force and complete(c,label):

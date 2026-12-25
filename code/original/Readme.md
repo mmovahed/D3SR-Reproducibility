@@ -9,7 +9,7 @@ The active project surface is:
 - `Scheduler.py`: experiment launcher for one or more cases and MPI sizes
 - `fp_core.py`: shared DDQN, MPI, solver-cache, migration, seeding, and logging runtime
 - `fp_logging.py`: CSV logging helpers
-- `Fokker_Plank/Case1` through `Fokker_Plank/Case7`: case-specific `Solve(model)` functions
+- `Fokker_Plank/Case1` through `Fokker_Plank/Case6`: case-specific `Solve(model)` functions
 - `Fokker_Plank/ReadMe.md`: benchmark-suite reference
 
 Do not delete the result files under the Fokker-Planck case folders. They are
@@ -31,12 +31,11 @@ each `Fokker_Plank/Case*/Main.py` file, mostly inside `Solve(model)`.
 | Case | Type | Validation |
 | --- | --- | --- |
 | Case1 | Classical | exact solution `u(x,t)=x+t` |
-| Case2 | Backward Kolmogorov | residual plus IC/BC consistency |
-| Case3 | Nonlinear | residual plus IC/BC consistency |
-| Case4 | Classical | residual plus IC/BC consistency |
-| Case5 | Nonlinear | residual plus IC/BC consistency |
+| Case2 | Nonlinear | residual plus IC/BC consistency |
+| Case3 | Classical | residual plus IC/BC consistency |
+| Case4 | Nonlinear | residual plus IC/BC consistency |
+| Case5 | Time-fractional | residual consistency |
 | Case6 | Time-fractional | residual consistency |
-| Case7 | Time-fractional | residual consistency |
 
 ## Requirements
 
@@ -60,7 +59,7 @@ Preview commands without running them:
 
 ```powershell
 cd D3SR
-py Scheduler.py --cases 1,6,7 --processes 1,4 --dry-run
+py Scheduler.py --cases 1,5,6 --processes 1,4 --dry-run
 ```
 
 Run a quick smoke test:
@@ -70,7 +69,7 @@ cd D3SR
 py Scheduler.py --cases 1 --processes 1 --label Smoke --episodes 2 --max-steps 3 --seed 123
 ```
 
-Run all seven cases with MPI process counts 1 through 12:
+Run all six cases with MPI process counts 1 through 12:
 
 ```powershell
 cd D3SR

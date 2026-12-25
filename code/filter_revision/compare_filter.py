@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 from pathlib import Path
+from case_paths import source_case_folder
 from audit_results import audit, read, true
 
 ROOT=Path(__file__).resolve().parent
@@ -11,7 +12,7 @@ CASES={"filter":3, "filter_case4":5}
 def load_run(group, arm, seed, episodes, epochs, steps, root=ROOT, case=None):
     if case is None:case=CASES[group]
     label="Rev_%s_%s_s%d_e%d_k%d_m%d"%(group,arm,seed,episodes,epochs,steps)
-    folder=Path(root)/"Fokker_Plank"/("Case%d"%case)/label
+    folder=Path(root)/"Fokker_Plank"/source_case_folder(case)/label
     runs=[p.parent for p in sorted(folder.glob("*/run_config.csv")) if read(p) and read(p.parent/"summary.csv")]
     if not runs:raise ValueError("Missing complete run: "+label)
     # Never choose by error or runtime: last completed run by timestamp.

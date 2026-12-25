@@ -9,22 +9,22 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".
 from fp_core import run_case
 
 
-CASE_NAME = "Case2"
+CASE_NAME = "Case3"
 DEFAULT_RUN_LABEL = 'Fifth'
 DEFAULT_EPISODES = 2000
 DEFAULT_MAX_STEPS = 30
-DEFAULT_FP_EPOCHS = 1000
+DEFAULT_FP_EPOCHS = 500
 Invalid_Expr_Penalty = '1e2'
 Not_Solve_Penalty = '10'
 
-
+#Example 5 - Numerical solution of Fokker-Planck equation using the cubic B-spline scaling functions
 def Solve(model):
 
     T = float(os.environ.get("FP_T", "1.0"))
     X = float(os.environ.get("FP_X", "1.0"))
     num_x = int(os.environ.get("FP_NUM_X", "50"))
     num_t = int(os.environ.get("FP_NUM_T", "50"))
-    num_epochs = int(os.environ.get("FP_EPOCHS", "1000"))
+    num_epochs = int(os.environ.get("FP_EPOCHS", "500"))
     lr = float(os.environ.get("FP_LR", "1"))
     w_pde = float(os.environ.get("FP_W_PDE", "1.0"))
     w_ic = float(os.environ.get("FP_W_IC", "1.0"))
@@ -67,25 +67,25 @@ def Solve(model):
     x_right = torch.ones_like(t_bc).requires_grad_(True)
 
     def A(x,t,u):
-        return -1 - x
+        return 3.5*u
     
     def B(x,t,u):
-        return (x**2) * torch.exp(t)
+        return (x) * u
     
     # Initial condition : u(x,0)    
     def u_ic(x):
-        return x + 1
+        return x
     
     # u(0,t)=t
     def u_bc_left(t):
-        return torch.exp(t)
+        return torch.zeros_like(t)
     
     # u(1,t)=t
     def u_bc_right(t):
-        return 2 * torch.exp(t)
+        return 1 / (t + 1)
     
     def exact(x,t):
-        return (x + 1) * torch.exp(t)
+        return x / (t+1)
     
     for epoch in range(num_epochs):
         optimizer.zero_grad()
@@ -118,10 +118,19 @@ def Solve(model):
 
         # ======== PDE ========
         # A_val = -1 - x_flat
-        A_val = A(x_flat,t_flat,u)
-        B_val = B(x_flat,t_flat,u)
-        residual = u_t + A_val * u_x - B_val * u_xx
-        loss_pde = torch.mean(residual ** 2)
+        A_val = A(x_flat, t_flat, u)   # A = 3.5 * u
+        F = A_val * u
+        F_x = torch.autograd.grad(F, x_flat, grad_outputs=torch.ones_like(F),
+                                create_graph=True, retain_graph=True)[0]
+
+        B_val = B(x_flat, t_flat, u)   # B = x * u
+        G = B_val * u
+        G_x = torch.autograd.grad(G, x_flat, grad_outputs=torch.ones_like(G),
+                                create_graph=True, retain_graph=True)[0]
+        G_xx = torch.autograd.grad(G_x, x_flat, grad_outputs=torch.ones_like(G_x),
+                                create_graph=True, retain_graph=True)[0]
+        residual = u_t + F_x - G_xx
+        loss_pde = torch.mean(residual**2)
 
         # ======== IC: u(x,0) = x ========
         u0_pred = model(x_ic, t_ic)
@@ -146,7 +155,7 @@ def Solve(model):
         loss_total.backward()
         optimizer.step()
 
-        #if (epoch + 1) % 100 == 0:
+        # if (epoch + 1) % 1 == 0:
         #    print(f"[Solve] Epoch {epoch+1:4d} | Loss: {loss_total.item():.4e}")
 
     # # test
@@ -179,50 +188,55 @@ def Solve(model):
 
         u_test = model(x_test_f, t_test_f)
 
-        # مشتق اول نسبت به t
+        # ----- مشتق زمانی (نگهداری گراف) -----
         u_t_test = torch.autograd.grad(u_test, t_test_f,
-                                        grad_outputs=torch.ones_like(u_test),
-                                        create_graph=False, retain_graph=True, allow_unused=True)[0]
+                                       grad_outputs=torch.ones_like(u_test),
+                                       create_graph=False, retain_graph=True, allow_unused=True)[0]
         if u_t_test is None:
             u_t_test = torch.zeros_like(t_test_f)
 
-        # مشتق اول نسبت به x (با create_graph=True برای امکان مشتق دوم)
-        u_x_test = torch.autograd.grad(u_test, x_test_f,
-                                        grad_outputs=torch.ones_like(u_test),
-                                        create_graph=True, retain_graph=True, allow_unused=True)[0]
-        if u_x_test is None:
-            u_x_test = torch.zeros_like(x_test_f)
-            u_xx_test = torch.zeros_like(x_test_f)
-        else:
-            # اگر u_x_test نیاز به گرادیان ندارد، آن را با requires_grad_(True) فعال کنید
-            if not u_x_test.requires_grad:
-                u_x_test = u_x_test.detach().requires_grad_(True)
-            u_xx_test = torch.autograd.grad(u_x_test, x_test_f,
-                                            grad_outputs=torch.ones_like(u_x_test),
-                                            create_graph=False, retain_graph=False, allow_unused=True)[0]
-            if u_xx_test is None:
-                u_xx_test = torch.zeros_like(x_test_f)
-
+        # ----- شار اول: F = A*u -----
         A_test = A(x_test_f, t_test_f, u_test)
-        B_test = B(x_test_f, t_test_f, u_test)
-        residual_pde_test = u_t_test + A_test * u_x_test - B_test * u_xx_test
-        mse_pde_test = torch.mean(residual_pde_test ** 2).item()
+        F_test = A_test * u_test
+        F_x_test = torch.autograd.grad(F_test, x_test_f,
+                                       grad_outputs=torch.ones_like(F_test),
+                                       create_graph=False, retain_graph=True, allow_unused=True)[0]
+        if F_x_test is None:
+            F_x_test = torch.zeros_like(x_test_f)
 
-        # IC تست
+        # ----- شار دوم: G = B*u -----
+        B_test = B(x_test_f, t_test_f, u_test)
+        G_test = B_test * u_test
+        G_x_test = torch.autograd.grad(G_test, x_test_f,
+                                       grad_outputs=torch.ones_like(G_test),
+                                       create_graph=True, retain_graph=True, allow_unused=True)[0]
+        if G_x_test is None:
+            G_x_test = torch.zeros_like(x_test_f)
+            G_xx_test = torch.zeros_like(x_test_f)
+        else:
+            G_xx_test = torch.autograd.grad(G_x_test, x_test_f,
+                                            grad_outputs=torch.ones_like(G_x_test),
+                                            create_graph=False, retain_graph=False, allow_unused=True)[0]
+            if G_xx_test is None:
+                G_xx_test = torch.zeros_like(x_test_f)
+
+        residual_pde_test = u_t_test + F_x_test - G_xx_test
+        mse_pde_test = torch.mean(residual_pde_test**2).item()
+
+        # ----- IC و BC (بدون نیاز به گراف) -----
         x_ic_test = torch.linspace(0, X, num_test_x, device=device).reshape(-1, 1)
         t_ic_test = torch.zeros_like(x_ic_test)
         u_ic_pred = model(x_ic_test, t_ic_test)
         u_ic_target = u_ic(x_ic_test)
-        mse_ic_test = torch.mean((u_ic_pred - u_ic_target) ** 2).item()
+        mse_ic_test = torch.mean((u_ic_pred - u_ic_target)**2).item()
 
-        # BC تست
         t_bc_test = torch.linspace(0, T, num_test_t, device=device).reshape(-1, 1)
         x_left_test = torch.zeros_like(t_bc_test)
         x_right_test = torch.ones_like(t_bc_test)
         u_left_pred = model(x_left_test, t_bc_test)
         u_right_pred = model(x_right_test, t_bc_test)
-        mse_bc_test = (torch.mean((u_left_pred - u_bc_left(t_bc_test)) ** 2) +
-                    torch.mean((u_right_pred - u_bc_right(t_bc_test)) ** 2)).item()
+        mse_bc_test = (torch.mean((u_left_pred - u_bc_left(t_bc_test))**2) +
+                       torch.mean((u_right_pred - u_bc_right(t_bc_test))**2)).item()
 
     total_residual_score = w_pde * mse_pde_test + w_ic * mse_ic_test + w_bc * mse_bc_test
 

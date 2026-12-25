@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('All', 'ScaleCase3', 'AfterScaleCase3', 'ScaleCase6', 'AfterScaleCase6')]
+    [ValidateSet('All', 'ScaleCase2', 'AfterScaleCase2', 'ScaleCase5', 'AfterScaleCase5')]
     [string]$StartAt = 'All',
     [string[]]$ScalabilitySeeds = @('2026', '2027', '2028')
 )
@@ -185,34 +185,34 @@ if ($StartAt -eq 'All') {
     Run-Experiment -Name 'A. Accuracy on all cases' -Cases 'all' -Processes '5' -Label 'PaperAccuracy' -Seed '2026'
 
     foreach ($seed in $PaperSeeds) {
-        Run-Experiment -Name "B. Seed robustness selected cases seed $seed" -Cases '1,3,6,7' -Processes '5' -Label 'PaperSeeds' -Seed $seed
+        Run-Experiment -Name "B. Seed robustness selected cases seed $seed" -Cases '1,2,5,6' -Processes '5' -Label 'PaperSeeds' -Seed $seed
     }
 }
 
-if ($StartAt -in @('All', 'ScaleCase3')) {
+if ($StartAt -in @('All', 'ScaleCase2')) {
     foreach ($seed in $ScalabilitySeeds) {
-        Run-Experiment -Name "C. Scalability Case3 full seed $seed" -Cases '3' -Processes '1,3,5,8,12' -Label 'PaperScale_Case3' -Seed $seed
+        Run-Experiment -Name "C. Scalability Case2 full seed $seed" -Cases '2' -Processes '1,3,5,8,12' -Label 'PaperScale_Case3' -Seed $seed
     }
 }
-if ($StartAt -in @('All', 'ScaleCase3', 'AfterScaleCase3', 'ScaleCase6')) {
+if ($StartAt -in @('All', 'ScaleCase2', 'AfterScaleCase2', 'ScaleCase5')) {
     foreach ($seed in $ScalabilitySeeds) {
-        Run-Experiment -Name "C. Scalability Case6 limited seed $seed" -Cases '6' -Processes '3,5,8' -Label 'PaperScale_Case6' -Seed $seed
+        Run-Experiment -Name "C. Scalability Case5 limited seed $seed" -Cases '5' -Processes '3,5,8' -Label 'PaperScale_Case6' -Seed $seed
     }
 }
 
-Run-Experiment -Name 'D. Cache ablation ON' -Cases '3,5' -Processes '5' -Label 'PaperCacheOn' -Seed '2026'
+Run-Experiment -Name 'D. Cache ablation ON' -Cases '2,4' -Processes '5' -Label 'PaperCacheOn' -Seed '2026'
 $env:DISABLE_CACHE = '1'
-Run-Experiment -Name 'D. Cache ablation OFF' -Cases '3,5' -Processes '5' -Label 'PaperCacheOff' -Seed '2026'
+Run-Experiment -Name 'D. Cache ablation OFF' -Cases '2,4' -Processes '5' -Label 'PaperCacheOff' -Seed '2026'
 Remove-Item Env:\DISABLE_CACHE -ErrorAction SilentlyContinue
 
-Run-Experiment -Name 'E. Novelty ablation ON' -Cases '3,5' -Processes '5' -Label 'PaperNoveltyOn' -Seed '2026'
+Run-Experiment -Name 'E. Novelty ablation ON' -Cases '2,4' -Processes '5' -Label 'PaperNoveltyOn' -Seed '2026'
 $env:DISABLE_NOVELTY = '1'
-Run-Experiment -Name 'E. Novelty ablation OFF' -Cases '3,5' -Processes '5' -Label 'PaperNoveltyOff' -Seed '2026'
+Run-Experiment -Name 'E. Novelty ablation OFF' -Cases '2,4' -Processes '5' -Label 'PaperNoveltyOff' -Seed '2026'
 Remove-Item Env:\DISABLE_NOVELTY -ErrorAction SilentlyContinue
 
-Run-Experiment -Name 'F. Hash routing ablation ON' -Cases '3,5' -Processes '5' -Label 'PaperHashRoutingOn' -Seed '2026'
+Run-Experiment -Name 'F. Hash routing ablation ON' -Cases '2,4' -Processes '5' -Label 'PaperHashRoutingOn' -Seed '2026'
 $env:DISABLE_HASH_ROUTING = '1'
-Run-Experiment -Name 'F. Hash routing ablation OFF' -Cases '3,5' -Processes '5' -Label 'PaperHashRoutingOff' -Seed '2026'
+Run-Experiment -Name 'F. Hash routing ablation OFF' -Cases '2,4' -Processes '5' -Label 'PaperHashRoutingOff' -Seed '2026'
 Remove-Item Env:\DISABLE_HASH_ROUTING -ErrorAction SilentlyContinue
 
 Clear-AblationFlags

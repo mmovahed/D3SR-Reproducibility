@@ -1,6 +1,7 @@
 """Small deterministic coefficient-fit check, not a symbolic-search campaign."""
 import os,math,csv,importlib.util,argparse
 from pathlib import Path
+from case_paths import source_case_folder
 os.environ.update(OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',USE_CUDA='0',
                   FP_NUM_X='50',FP_NUM_T='50',FP_TEST_X='40',FP_TEST_T='40',
                   FP_LR='1',FP_T='1',FP_X='1',FP_W_PDE='1',FP_W_IC='1',FP_W_BC='1')
@@ -14,7 +15,7 @@ def main():
     torch.set_num_threads(1)
     rows=[]
     for case,expression in ((3,'x * exp(w_0 * t)'),(5,'x * x * exp(w_0 * t)')):
-        src=Path(__file__).resolve().parent/'Fokker_Plank'/('Case%d'%case)/'Main.py'
+        src=Path(__file__).resolve().parent/'Fokker_Plank'/source_case_folder(case)/'Main.py'
         spec=importlib.util.spec_from_file_location('case%d'%case,str(src))
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
         for seed in (2026,2027,2028):
