@@ -43,9 +43,9 @@ logs and configuration metadata remain unchanged for provenance and exact audits
 | 5 | 6 |
 | 6 | 7 |
 
-Original source Case 2 was not a manuscript benchmark; its original code and
-recorded result remain in the archive and are not exposed as an active benchmark.
-In each source variant it resides at `archive/SourceCase2/Main.py`.
+The current source tree contains only the six manuscript benchmarks. The
+unreported original source Case 2 is excluded from the current implementations;
+its historical result and original source revision are retained for provenance.
 The `source_entrypoint` field uses current file paths;
 `original_source_entrypoint` and the recorded configuration preserve the
 original identifiers. Only folder paths and launch/output routing were changed;

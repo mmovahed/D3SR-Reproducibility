@@ -12,6 +12,4 @@ def source_case_folder(source_case):
 
 
 def case_output_directory(source_case):
-    if source_case == "Case2":
-        return os.path.join("archive", "SourceCase2")
     return os.path.join("Fokker_Plank", source_case_folder(source_case))
