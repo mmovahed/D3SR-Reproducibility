@@ -43,13 +43,8 @@ logs and configuration metadata remain unchanged for provenance and exact audits
 | 5 | 6 |
 | 6 | 7 |
 
-The current source tree contains only the six manuscript benchmarks. The
-unreported original source Case 2 is excluded from the current implementations;
-its historical result and original source revision are retained for provenance.
-The `source_entrypoint` field uses current file paths;
-`original_source_entrypoint` and the recorded configuration preserve the
-original identifiers. Only folder paths and launch/output routing were changed;
-no numerical objective, model, or raw result was altered.
+The configuration index uses current source entrypoints and retains original
+identifiers to match the recorded logs.
 
 ## Reproduce the reported analyses (no training)
 
